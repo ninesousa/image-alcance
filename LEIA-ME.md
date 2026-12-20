@@ -24,7 +24,7 @@ Procure por `TROCAR` e por textos entre colchetes `[ ]` no `index.html`:
 - **Foto da Dra. Yullie:** dentro de `.sobre__foto`.
 - **Posts do Instagram:** dentro de `.posts`.
 - **LinkedIn:** procure `[SEU-PERFIL]`.
-- **WhatsApp:** procure `5511999991234` e `(11) 99999-1234`.
+- **WhatsApp:** procure `558698440889` e `(86) 9844-0889`.
 - **Sobrenome, CRMV e formação:** procure `[SOBRENOME]` e `CRMV-[UF] [00000]`.
 
 ## Comportamento
