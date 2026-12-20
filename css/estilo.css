@@ -100,10 +100,11 @@ a:hover { color: var(--texto-forte); }
 ::selection { background: var(--azul); color: var(--marinho); }
 
 .container { width: 100%; max-width: var(--largura); margin: 0 auto; padding-inline: var(--margem); }
-.pilha { display: flex; flex-direction: column; gap: 40px; }
+.pilha { display: flex; flex-direction: column; gap: 32px; }
 .grade-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .passos { margin: 0; padding: 0; list-style: none; }
-.secao { padding-block: clamp(56px, 8vw, 120px); }
+.grade-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.secao { padding-block: clamp(40px, 5vw, 72px); }
 
 /* ---------- 4. Componentes ---------- */
 .icone { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
@@ -144,10 +145,21 @@ a:hover { color: var(--texto-forte); }
 .card__titulo { font-size: 21px; font-weight: 500; }
 .card--claro { background: var(--cartao); }
 .card--claro p { color: var(--texto); }
-.card--escuro { border: 1px solid var(--faixa-borda); border-radius: 20px; padding: 28px; gap: 12px; }
+/* Card de vidro: fundo translúcido + desfoque do que está atrás (os brilhos da seção) */
+.card--escuro {
+  position: relative;
+  border: 1px solid rgba(143, 216, 245, 0.18);
+  border-radius: 20px; padding: 28px; gap: 12px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02) 60%);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 20px 40px -24px rgba(0, 0, 0, 0.6);
+  transition: transform 0.3s, border-color 0.3s, background 0.3s;
+}
+.card--escuro:hover { transform: translateY(-4px); border-color: rgba(0, 175, 239, 0.5); background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03) 60%); }
 .card--escuro .card__titulo { font-size: 24px; }
 .card--escuro p, .card--passo p { color: var(--faixa-texto); }
-.card--passo { background: var(--faixa-cartao); }
+.card--passo { gap: 14px; }
 
 /* ---------- 5. Seções ---------- */
 
@@ -182,7 +194,7 @@ a:hover { color: var(--texto-forte); }
 .menu-celular .botao { justify-content: center; margin-top: 8px; }
 
 /* Topo */
-.hero { background: var(--fundo-suave); padding: calc(76px + clamp(40px, 6vw, 96px)) 0 clamp(48px, 7vw, 112px); }
+.hero { background: var(--fundo-suave); padding: calc(76px + clamp(28px, 4vw, 56px)) 0 clamp(36px, 4.5vw, 64px); }
 .hero__grade { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(40px, 6vw, 96px); }
 .hero__texto { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
 .hero__titulo { font-size: clamp(36px, 4.4vw, 64px); line-height: 1.08; font-weight: 500; letter-spacing: -0.02em; }
@@ -229,18 +241,30 @@ a:hover { color: var(--texto-forte); }
   background-repeat: repeat-x;
   background-position: var(--desloc) 0, var(--desloc) 0;
 }
-.pilares { padding: clamp(40px, 5vw, 72px) 0 clamp(56px, 6vw, 96px); }
+.pilares { position: relative; overflow: hidden; isolation: isolate; padding: clamp(32px, 4vw, 48px) 0 clamp(40px, 4.5vw, 64px); }
+/* Brilhos azuis atrás dos cards, que aparecem desfocados através do vidro */
+.pilares::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(28rem 16rem at 18% 70%, rgba(0, 175, 239, 0.35), transparent 70%),
+    radial-gradient(24rem 14rem at 60% 20%, rgba(143, 216, 245, 0.18), transparent 70%),
+    radial-gradient(26rem 16rem at 90% 80%, rgba(0, 175, 239, 0.28), transparent 70%);
+}
 
 /* Sobre */
-.sobre__grade { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(40px, 6vw, 96px); max-width: 1180px; }
-.sobre__foto { flex: 1 1 320px; min-width: 0; display: flex; justify-content: center; }
-.sobre__foto > img,
-.sobre__foto-provisoria { width: 100%; max-width: 420px; aspect-ratio: 4 / 5; border-radius: 200px 200px 28px 28px; object-fit: cover; }
-.sobre__foto-provisoria { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: var(--gelo); border: 1.5px dashed var(--azul-claro); }
-.sobre__foto-provisoria img { opacity: 0.5; }
-.sobre__foto-provisoria p { font-size: 14px; font-weight: 500; color: var(--azul-texto); }
-.sobre__texto { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.sobre__grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: start; gap: clamp(32px, 5vw, 72px); }
+.sobre__texto { display: flex; flex-direction: column; gap: 20px; }
+.sobre__formacao { display: flex; flex-direction: column; gap: 18px; padding: clamp(24px, 3vw, 36px); border-radius: var(--raio); background: var(--fundo-suave); border: 1px solid var(--borda); }
 .sobre__registro { font-size: 15px; font-weight: 400; color: var(--texto); }
+
+/* Formação da Dra. Yulle: linha do tempo */
+.formacao__titulo { font-size: 14px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--azul-texto); }
+.formacao { position: relative; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.formacao li:not(:last-child)::before { content: ''; position: absolute; left: 21px; top: 26px; bottom: -14px; width: 1px; background: var(--linha); }
+.formacao li { position: relative; display: flex; align-items: flex-start; gap: 16px; }
+.formacao__ano { flex: none; width: 44px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; background: var(--gelo); border: 1px solid var(--azul-claro); font: 400 12px var(--fonte-mono); color: var(--azul-texto); }
+.formacao strong { display: block; font-size: 16px; font-weight: 500; line-height: 1.4; }
+.formacao small { display: block; margin-top: 2px; font-size: 14px; color: var(--texto); }
 
 .divisoria { display: flex; align-items: center; gap: 20px; max-width: 1180px; }
 .divisoria__linha { flex: 1; height: 1px; background: var(--linha); }
@@ -251,13 +275,20 @@ a:hover { color: var(--texto-forte); }
 .cabecalho-secao--linha > div { display: flex; flex-direction: column; gap: 14px; }
 
 /* Como funciona */
-.como { position: relative; overflow: hidden; padding-block: clamp(64px, 8vw, 128px); }
-.como__costelas { position: absolute; right: -40px; top: 50%; width: min(620px, 90vw); transform: translateY(-50%); opacity: 0.4; pointer-events: none; }
-.como__costelas-contorno { fill: none; stroke: var(--azul-claro); stroke-width: 9; stroke-linecap: round; }
-.como__costelas-miolo { fill: none; stroke: var(--faixa); stroke-width: 7; stroke-linecap: round; }
-.como__vertebras { fill: var(--faixa); stroke: var(--azul-claro); stroke-width: 1; }
+.como { position: relative; overflow: hidden; isolation: isolate; padding-block: clamp(48px, 5.5vw, 80px); }
+/* Fundo de visor de radiologia: grade fina + brilhos azuis suaves */
+.como::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(36rem 22rem at 85% 30%, rgba(0, 175, 239, 0.22), transparent 70%),
+    radial-gradient(30rem 20rem at 10% 90%, rgba(0, 175, 239, 0.14), transparent 70%),
+    linear-gradient(rgba(143, 216, 245, 0.07) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(143, 216, 245, 0.07) 1px, transparent 1px) 0 0 / 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 60% 50%, #000 40%, transparent 100%);
+          mask-image: radial-gradient(ellipse 90% 80% at 60% 50%, #000 40%, transparent 100%);
+}
 .como__varredura { position: absolute; top: 0; bottom: 0; left: 0; width: 3px; background: var(--azul); opacity: 0.5; box-shadow: 0 0 18px 2px rgba(0, 175, 239, 0.45); }
-.como__conteudo { position: relative; gap: 48px; }
+.como__conteudo { position: relative; gap: 36px; }
 .passo__numero { font-size: 44px; font-weight: 300; line-height: 1; color: var(--azul); }
 
 /* Instagram */
@@ -304,9 +335,9 @@ a:hover { color: var(--texto-forte); }
 
 @media (prefers-reduced-motion: no-preference) {
   .faixa-exames__trilho { animation: letreiro 40s linear infinite; }
-  /* Sem JavaScript: o raio-X e a varredura animam sozinhos.
-     Com JavaScript (classe .js no <html>), eles seguem a rolagem — ver main.js */
-  html:not(.js) .raiox { animation: raiox-loop 7s ease-in-out infinite; }
+  /* O raio-X anima sozinho, sem depender da rolagem.
+     A varredura do "Como funciona" segue a rolagem quando há JavaScript (ver main.js) */
+  .raiox { animation: raiox-loop 7s ease-in-out infinite; }
   html:not(.js) .como__varredura { animation: varredura-loop 9s ease-in-out infinite; }
 
   /* Entrada suave das seções (o main.js adiciona .visivel) */
@@ -322,11 +353,16 @@ a:hover { color: var(--texto-forte); }
 /* ---------- 7. Celular e tablet ---------- */
 @media (max-width: 1080px) {
   .menu, .esconde-celular { display: none; }
+  .grade-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .menu-botao { display: inline-flex; }
 }
 @media (max-width: 860px) {
+  .sobre__grade { grid-template-columns: minmax(0, 1fr); }
   .grade-3 { grid-template-columns: minmax(0, 1fr); }
   .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .grade-4 { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 420px) {
   .cabecalho__barra { padding-left: 14px; }
