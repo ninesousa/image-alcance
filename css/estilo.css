@@ -1,6 +1,6 @@
 /* =========================================================
    Imagem Alcance · estilo do site
-   1. Fontes  2. Cores (tema claro e escuro)  3. Base
+   1. Fontes  2. Cores  3. Base
    4. Componentes  5. Seções  6. Animações  7. Celular
    ========================================================= */
 
@@ -26,9 +26,8 @@
   --raio: 24px;
 }
 
-/* Tema claro (padrão) */
-:root,
-:root[data-tema='claro'] {
+/* Cores do site */
+:root {
   color-scheme: light;
   --fundo: #ffffff;
   --fundo-suave: #f2fafe;
@@ -52,33 +51,6 @@
   --faixa-texto: #c9dceb;
 }
 
-/* Tema escuro */
-:root[data-tema='escuro'] {
-  color-scheme: dark;
-  --fundo: #050d1a;
-  --fundo-suave: #0a1628;
-  --fundo-faixa-exames: #081323;
-  --cartao: #0f1e33;
-  --cartao-destaque: #0f1e33;
-  --gelo: rgba(0, 175, 239, 0.12);
-  --texto-forte: #e8f1f8;
-  --texto: #a9bcd0;
-  --azul-texto: #8fd8f5;
-  --borda: rgba(143, 216, 245, 0.14);
-  --linha: rgba(143, 216, 245, 0.18);
-  --vidro: rgba(5, 13, 26, 0.72);
-  --vidro-borda: rgba(143, 216, 245, 0.14);
-  --sombra: 0 8px 32px -12px rgba(0, 0, 0, 0.6);
-
-  --faixa: #020812;
-  --faixa-cartao: #0f1e33;
-  --faixa-borda: #1f3a5e;
-  --faixa-texto: #a9bcd0;
-}
-
-/* Logos: cada tema mostra a sua versão */
-:root[data-tema='escuro'] .so-claro,
-:root:not([data-tema='escuro']) .so-escuro { display: none; }
 
 /* ---------- 3. Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -198,7 +170,7 @@ a:hover { color: var(--texto-forte); }
 .hero { background: var(--fundo-suave); padding: calc(76px + clamp(28px, 4vw, 56px)) 0 clamp(36px, 4.5vw, 64px); }
 .hero__grade { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(40px, 6vw, 96px); }
 .hero__texto { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
-.hero__titulo { font-size: clamp(36px, 4.4vw, 64px); line-height: 1.08; font-weight: 500; letter-spacing: -0.02em; }
+.hero__titulo { font-size: clamp(30px, 3.3vw, 48px); line-height: 1.12; font-weight: 500; letter-spacing: -0.02em; }
 .hero__sub { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.6; color: var(--texto); max-width: 34em; }
 .hero__acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
 .hero__visual { flex: 1 1 380px; min-width: 0; display: flex; justify-content: center; }
