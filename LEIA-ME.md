@@ -10,7 +10,7 @@ Site da Imagem Alcance (telerradiologia veterinária da Dra. Yulle Gabrielle), n
 |---|---|
 | `index.html` | Estrutura e textos, organizados por seção (procure os comentários `<!-- ========== -->`) |
 | `css/estilo.css` | Visual: fontes, cores, componentes, seções, animações e ajustes de celular |
-| `js/main.js` | Menu do celular, régua e varredura ligadas à rolagem, e entrada suave das seções |
+| `js/main.js` | **Número do WhatsApp (no topo do arquivo)**, menu do celular, régua e varredura ligadas à rolagem, e entrada suave das seções |
 | `fonts/` | Lexend e JetBrains Mono (arquivos locais, sem depender do Google) |
 | `img/` | Logos em SVG e `og-imagem.jpg` (imagem que aparece quando o link é compartilhado) |
 | `CNAME` | Liga o GitHub Pages ao domínio `www.imagemalcance.com.br`. Não apague |
@@ -21,7 +21,7 @@ Site da Imagem Alcance (telerradiologia veterinária da Dra. Yulle Gabrielle), n
 1. **Cabeçalho:** menu e botão "Entrar em contato" (WhatsApp). No celular, vira menu de três linhas + ícone do WhatsApp.
 2. **Topo:** título, texto e o efeito do raio-X (a linha azul revela a radiografia sozinha, em repetição).
 3. **Pilares:** Precisão, Confiança e Transparência.
-4. **Sobre:** apresentação e formação da Dra. Yulle (linha do tempo).
+4. **Sobre:** apresentação e formação da Dra. Yulle (linha do tempo). **Oculta por enquanto:** para mostrar, tire o `hidden` da seção `#sobre`, da divisória logo abaixo e dos dois links "Sobre" do menu.
 5. **Serviços**
 6. **Como funciona:** os três passos.
 7. **Faixa de exames:** tipos de exame passando na tela.
@@ -29,6 +29,20 @@ Site da Imagem Alcance (telerradiologia veterinária da Dra. Yulle Gabrielle), n
 9. **Perguntas frequentes**
 10. **Contato:** WhatsApp, e-mail, Instagram e LinkedIn.
 11. **Rodapé**
+
+## WhatsApp: mude em um lugar só
+
+O número do WhatsApp do site inteiro fica no começo do `js/main.js`:
+
+```js
+const WHATSAPP = {
+  numero: '551100000000',        // DDI 55 + DDD + número, só os dígitos
+  exibicao: '(11) 0000-0000',    // como o número aparece escrito no site
+  mensagem: 'Olá! Vim pelo site e gostaria de enviar um exame.',
+};
+```
+
+Trocou ali, troca em todos os botões (topo, menu, contato e rodapé) e no número escrito. No `index.html`, os botões só têm a marcação `data-whatsapp`, sem o número.
 
 ## Cores
 

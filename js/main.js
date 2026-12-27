@@ -1,4 +1,19 @@
 /* =========================================================
+   CONTATO — o WhatsApp do site inteiro é definido SÓ AQUI.
+   Todos os botões (topo, menu, contato, rodapé) e o número
+   que aparece escrito usam estes valores.
+   ========================================================= */
+const WHATSAPP = {
+  numero: '551100000000',            // DDI 55 + DDD + número, só os dígitos
+  exibicao: '(11) 0000-0000',        // como o número aparece escrito no site
+  mensagem: 'Olá! Vim pelo site e gostaria de enviar um exame.', // texto que já vem escrito na conversa
+};
+
+const linkWhatsapp = `https://wa.me/${WHATSAPP.numero}?text=${encodeURIComponent(WHATSAPP.mensagem)}`;
+document.querySelectorAll('[data-whatsapp]').forEach((link) => { link.href = linkWhatsapp; });
+document.querySelectorAll('[data-whatsapp-numero]').forEach((el) => { el.textContent = WHATSAPP.exibicao; });
+
+/* =========================================================
    Imagem Alcance · comportamento do site (sem bibliotecas)
    2. Menu do celular
    3. Régua e varredura ligadas à rolagem
